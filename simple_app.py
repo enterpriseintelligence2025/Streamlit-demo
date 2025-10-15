@@ -17,9 +17,10 @@ if user_name:
 else:
     st.write("Please enter your name in the sidebar.")
 
-# Generate random data and display a table
+ # Generate random data and display a table using numpy.random.Generator
+rng = np.random.default_rng()
 data = pd.DataFrame(
-    np.random.randn(10, 3),
+    rng.standard_normal((10, 3)),
     columns=['A', 'B', 'C']
 )
 st.write("Here is a random dataset:")
